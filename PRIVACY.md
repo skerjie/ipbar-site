@@ -12,6 +12,11 @@ internet; this page says which services, when, and what they receive.
 When you open its menu, press Refresh or Try Again, click the latency card,
 pick another latency host or show the latency row again.
 
+Or when one of its actions runs in Shortcuts, Spotlight or Siri: Get Public IP
+Address and Get Country make one lookup, Check for Leaks runs the leak check,
+and Is VPN On asks nothing. The desktop widget and the Control Center control
+ask nothing either: they show what IPBar last found.
+
 **Watch in Background** is off unless you turn it on in Settings. While it
 is on, IPBar also looks up your address when your network changes — a new
 Wi-Fi network, a VPN connecting or disconnecting — and when your Mac wakes
@@ -34,7 +39,7 @@ your own lookup service set.
 | [ipwho.is](https://ipwho.is), run by [ipwhois.io](https://ipwhois.io) | Every lookup | Your public IP address. It answers with the location and internet provider of that address. |
 | [ipapi.co](https://ipapi.co) | When ipwho.is does not answer, and when you run Check for Leaks | The same. |
 | [Cloudflare](https://www.cloudflare.com) (`www.cloudflare.com/cdn-cgi/trace`) | When neither ipwho.is nor ipapi.co answers, and when you run Check for Leaks | Your public IP address. It answers with that address and its country only. |
-| [ipify](https://www.ipify.org) (`api4.ipify.org`, `api6.ipify.org`) | When your Mac has a public IPv6 address, when you run Check for Leaks, and once a minute while Watch in Background is on | Your public IPv4 address, and your public IPv6 address when there is one. |
+| [ipify](https://www.ipify.org) (`api4.ipify.org`, `api6.ipify.org`) | When your Mac has a public IPv6 address, and once a minute while Watch in Background is on | Your public IPv4 address, and your public IPv6 address when there is one. |
 | A lookup service you set yourself (… → Lookup Service) | Every lookup, instead of all four above | Your public IP address. With one set, ipwho.is, ipapi.co, Cloudflare and ipify are not asked at all. |
 | Akamai (`whoami.akamai.net`), and ipwho.is or ipapi.co | Only with a VPN up, Watch in Background on and the DNS alert switched on, when the network changes; never with your own lookup service set | One DNS lookup, which Akamai answers with your DNS server's address. That address goes to ipwho.is, or ipapi.co if it does not answer, once, to learn its country. |
 | Your Mac's DNS resolver, and the name servers of whoever runs your public address | After a lookup finds an address that is new this session | One reverse DNS query, which carries your public IP address, to learn the address's name (shown under the provider). No third-party lookup service is involved. |
@@ -74,6 +79,8 @@ To stop the latency connections, hide the row: … → Show → Latency.
   anywhere.
 - **Networks you require a VPN on, or want no alerts on,** are remembered by their router's hardware
   address, in the app's preferences, and never sent anywhere.
+- **The last address found**, with its country and place, is kept in an app
+  group shared with IPBar's own widget, so the widget can show it.
 - **Launch at Login** is registered with macOS only when you turn it on.
 - **The clipboard** receives an address when you click to copy one. IPBar never
   reads the clipboard.
