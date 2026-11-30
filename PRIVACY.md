@@ -45,7 +45,7 @@ your own lookup service set.
 | A lookup service you set yourself (… → Lookup Service) | Every lookup, instead of all four above | Your public IP address. With one set, ipwho.is, ipapi.co, Cloudflare and ipify are not asked at all. |
 | Akamai (`whoami.akamai.net`), and ipwho.is or ipapi.co | Only with a VPN up, Watch in Background on and the DNS alert switched on, when the network changes; never with your own lookup service set | One DNS lookup, which Akamai answers with your DNS server's address. That address goes to ipwho.is, or ipapi.co if it does not answer, once, to learn its country. |
 | Your Mac's DNS resolver, and the name servers of whoever runs your public address | After a lookup finds an address that is new this session | One reverse DNS query, which carries your public IP address, to learn the address's name (shown under the provider). No third-party lookup service is involved. |
-| [GitHub](https://github.com) (`api.github.com`) | When you open the menu, at most once a day; never while it stays closed | A request for the latest StephGate release, which carries nothing about you or your Mac. Like every connection, it shows your public IP address. |
+| [GitHub](https://github.com) (`api.github.com`) | Only in versions downloaded from GitHub (IPBar up to 1.6): when you open the menu, at most once a day; never while it stays closed. The version from the Mac App Store never asks, since the App Store updates it | A request for the latest StephGate release, which carries nothing about you or your Mac. Like every connection, it shows your public IP address. |
 | [bash.ws](https://bash.ws) | When Check for Leaks runs: when you run it, or when Leaks Are Found does | Your public IP address, and the addresses of the DNS servers your Mac uses: they look up ten one-off names under bash.ws, which is how the test sees them. |
 | STUN servers: stun.cloudflare.com, and stun.l.google.com if it does not answer | When Check for Leaks runs | A few UDP packets carrying no data about you; like every connection, they show your public IP address. |
 | Sites you list yourself (Settings → Networks → Sites to Check); none unless you add them | When Check for Leaks runs | One request to the site's `/cdn-cgi/trace` page, which tells it nothing about you; like every connection, it shows your public IP address. |
@@ -110,7 +110,9 @@ privacy statement then applies.
 
 ## Downloads
 
-Downloading StephGate from GitHub is covered by
+From version 2.0 StephGate is downloaded from the Mac App Store, which is
+covered by [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+Downloading earlier versions, called IPBar, from GitHub is covered by
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Changes
