@@ -1,13 +1,15 @@
-# IPBar Privacy Policy
+# StephGate Privacy Policy
 
-Effective November 21, 2026 · [Русская версия](PRIVACY.ru.md)
+Effective November 30, 2026 · [Русская версия](PRIVACY.ru.md)
 
-**IPBar collects nothing.** It has no account, no analytics, no crash
+StephGate was called **IPBar** up to version 1.6. This policy covers both.
+
+**StephGate collects nothing.** It has no account, no analytics, no crash
 reporting, no ads and no tracking, and its developer never receives any data
 from it. To show your public IP address it has to ask a service on the
 internet; this page says which services, when, and what they receive.
 
-## When IPBar goes online
+## When StephGate goes online
 
 When you open its menu, press Refresh or Try Again, click the latency card,
 pick another latency host or show the latency row again.
@@ -15,10 +17,10 @@ pick another latency host or show the latency row again.
 Or when one of its actions runs in Shortcuts, Spotlight or Siri: Get Public IP
 Address and Get Country make one lookup, Check for Leaks runs the leak check,
 and Is VPN On asks nothing. The desktop widget and the Control Center control
-ask nothing either: they show what IPBar last found.
+ask nothing either: they show what StephGate last found.
 
 **Watch in Background** is off unless you turn it on in Settings. While it
-is on, IPBar also looks up your address when your network changes — a new
+is on, StephGate also looks up your address when your network changes — a new
 Wi-Fi network, a VPN connecting or disconnecting — and when your Mac wakes
 from sleep. These lookups go to the same services as below, and do not
 measure latency. It also asks ipify for your address once a minute, or your own
@@ -27,7 +29,7 @@ only when the address has changed does a full lookup follow. With it off,
 nothing runs while the menu is closed.
 
 **Leaks Are Found** (Settings → Alerts) is off unless you turn it on. With it on,
-Watch in Background on and a VPN up, IPBar runs Check for Leaks by itself after
+Watch in Background on and a VPN up, StephGate runs Check for Leaks by itself after
 the network changes (at most every five minutes) and every six hours, so the
 services it asks, below, receive those requests then too. It never runs with
 your own lookup service set.
@@ -43,16 +45,16 @@ your own lookup service set.
 | A lookup service you set yourself (… → Lookup Service) | Every lookup, instead of all four above | Your public IP address. With one set, ipwho.is, ipapi.co, Cloudflare and ipify are not asked at all. |
 | Akamai (`whoami.akamai.net`), and ipwho.is or ipapi.co | Only with a VPN up, Watch in Background on and the DNS alert switched on, when the network changes; never with your own lookup service set | One DNS lookup, which Akamai answers with your DNS server's address. That address goes to ipwho.is, or ipapi.co if it does not answer, once, to learn its country. |
 | Your Mac's DNS resolver, and the name servers of whoever runs your public address | After a lookup finds an address that is new this session | One reverse DNS query, which carries your public IP address, to learn the address's name (shown under the provider). No third-party lookup service is involved. |
-| [GitHub](https://github.com) (`api.github.com`) | When you open the menu, at most once a day; never while it stays closed | A request for the latest IPBar release, which carries nothing about you or your Mac. Like every connection, it shows your public IP address. |
+| [GitHub](https://github.com) (`api.github.com`) | When you open the menu, at most once a day; never while it stays closed | A request for the latest StephGate release, which carries nothing about you or your Mac. Like every connection, it shows your public IP address. |
 | [bash.ws](https://bash.ws) | When Check for Leaks runs: when you run it, or when Leaks Are Found does | Your public IP address, and the addresses of the DNS servers your Mac uses: they look up ten one-off names under bash.ws, which is how the test sees them. |
 | STUN servers: stun.cloudflare.com, and stun.l.google.com if it does not answer | When Check for Leaks runs | A few UDP packets carrying no data about you; like every connection, they show your public IP address. |
 | Sites you list yourself (Settings → Networks → Sites to Check); none unless you add them | When Check for Leaks runs | One request to the site's `/cdn-cgi/trace` page, which tells it nothing about you; like every connection, it shows your public IP address. |
 | The latency host: apple.com unless you choose Cloudflare (1.1.1.1), Google (8.8.8.8) or a host you type | While the latency row is shown | Up to three connections that are opened and closed without sending any data, to time the round trip. |
 
 Every service you connect to sees your public IP address — that is how the
-internet works, and it is also the one thing IPBar needs from them. Requests
+internet works, and it is also the one thing StephGate needs from them. Requests
 use HTTPS. Besides the standard details every request carries, such as the
-app's name and version and the macOS version, IPBar sends nothing about you:
+app's name and version and the macOS version, StephGate sends nothing about you:
 no identifier, no cookie, nothing stored from an earlier request. The names of
 these services and of the latency host are looked up by your Mac's DNS
 resolver, as for any connection.
@@ -80,12 +82,12 @@ To stop the latency connections, hide the row: … → Show → Latency.
 - **Networks you require a VPN on, or want no alerts on,** are remembered by their router's hardware
   address, in the app's preferences, and never sent anywhere.
 - **The last address found**, with its country and place, is kept in an app
-  group shared with IPBar's own widget, so the widget can show it.
+  group shared with StephGate's own widget, so the widget can show it.
 - **Launch at Login** is registered with macOS only when you turn it on.
-- **The clipboard** receives an address when you click to copy one. IPBar never
+- **The clipboard** receives an address when you click to copy one. StephGate never
   reads the clipboard.
 - **Addresses seen this session** are kept in memory to show the Earlier
-  list, and are gone when IPBar quits.
+  list, and are gone when StephGate quits.
 - **History**, only if you turn on Keep History on This Mac (Settings →
   General; off by default): every new public address with its time, country,
   place and provider, and the start and end of every VPN drop while Watch in
@@ -94,26 +96,27 @@ To stop the latency connections, hide the row: … → Show → Latency.
   Export as CSV writes a copy only where you choose. With it off, nothing from
   the network is saved to disk.
 
-To remove everything IPBar keeps, quit it and move it to the Trash, then
-delete `~/Library/Containers/com.andreipalonski.ipbar`.
+To remove everything StephGate keeps, quit it and move it to the Trash, then
+delete `~/Library/Containers/com.andreipalonski.stephgate` (and
+`~/Library/Containers/com.andreipalonski.ipbar` for a version called IPBar).
 
 ## Report a Problem
 
 … → Report a Problem opens a new issue on GitHub in your browser, filled in with
-IPBar's version, the macOS version, the interface language, a few settings and
-the last error, with IP and hardware addresses hidden. IPBar sends nothing
+StephGate's version, the macOS version, the interface language, a few settings and
+the last error, with IP and hardware addresses hidden. StephGate sends nothing
 itself: you read the issue and decide whether to submit it, and GitHub's
 privacy statement then applies.
 
 ## Downloads
 
-Downloading IPBar from GitHub is covered by
+Downloading StephGate from GitHub is covered by
 [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Changes
 
 This policy lives in a public repository, so its history shows every change.
-If IPBar ever starts to send anything new, this page changes before the app
+If StephGate ever starts to send anything new, this page changes before the app
 does.
 
 ## Questions
